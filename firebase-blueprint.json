@@ -1,0 +1,501 @@
+{
+  "entities": {
+    "Report": {
+      "title": "Report",
+      "description": "Public campus lost or found item report without private owner secrets or PII.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["lost", "found"],
+          "maxLength": 16
+        },
+        "itemName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1200
+        },
+        "color": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "brand": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "visibleFeatures": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "location": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "dateTime": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "matched", "verified", "recovered"],
+          "maxLength": 24
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["campus"],
+          "maxLength": 16
+        },
+        "reporterId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "reporterLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "isDemo": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "itemName",
+        "category",
+        "description",
+        "location",
+        "dateTime",
+        "status",
+        "visibility",
+        "reporterId",
+        "reporterLabel",
+        "isDemo",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PrivateSecret": {
+      "title": "PrivateSecret",
+      "description": "Private identifying details known only to the item owner. Never readable by finders or general campus users.",
+      "type": "object",
+      "properties": {
+        "reportId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "privateDetails": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["reportId", "ownerId", "privateDetails", "createdAt"]
+    },
+    "MatchRecord": {
+      "title": "MatchRecord",
+      "description": "AI-generated lost and found match pair with weighted scoring breakdown, contradictions, verification questions, and recovery state.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lostReportId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "foundReportId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "finderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "confidence": {
+          "type": "number"
+        },
+        "matchPriority": {
+          "type": "string",
+          "enum": ["high", "possible", "low"],
+          "maxLength": 16
+        },
+        "weightsBreakdown": {
+          "type": "object"
+        },
+        "agentContributions": {
+          "type": "object"
+        },
+        "matchingAttributes": {
+          "type": "array"
+        },
+        "contradictions": {
+          "type": "array"
+        },
+        "aiExplanation": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "agentAnalysis": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "verificationQuestions": {
+          "type": "array"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "verified", "awaiting_handover", "rejected", "recovered"],
+          "maxLength": 24
+        },
+        "requiresAdminReview": {
+          "type": "boolean"
+        },
+        "verificationFeedback": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "handoverLocation": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "recoveryInstructions": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "isDemo": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "lostReportId",
+        "foundReportId",
+        "ownerId",
+        "finderId",
+        "confidence",
+        "matchingAttributes",
+        "aiExplanation",
+        "agentAnalysis",
+        "verificationQuestions",
+        "status",
+        "handoverLocation",
+        "recoveryInstructions",
+        "isDemo",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VerificationAttempt": {
+      "title": "VerificationAttempt",
+      "description": "Owner verification answers submitted for a match.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "matchId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "claimantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "answers": {
+          "type": "array"
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "score": {
+          "type": "number"
+        },
+        "requiresHumanAdminReview": {
+          "type": "boolean"
+        },
+        "feedback": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "matchId",
+        "claimantId",
+        "answers",
+        "passed",
+        "score",
+        "feedback",
+        "createdAt"
+      ]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Campus user notification for matches, verification results, and recovery updates.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "message": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 600
+        },
+        "type": {
+          "type": "string",
+          "enum": ["match", "verified", "recovery", "system"],
+          "maxLength": 24
+        },
+        "relatedMatchId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "read": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "title", "message", "type", "read", "createdAt"]
+    },
+    "AgentLogItem": {
+      "title": "AgentLogItem",
+      "description": "AI agent matching, verification, and orchestration activity log entry.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "agentId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "status": {
+          "type": "string",
+          "enum": ["completed", "skipped", "failed"],
+          "maxLength": 24
+        },
+        "action": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 500
+        },
+        "confidence": {
+          "type": "number"
+        },
+        "durationMs": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "action", "summary", "createdAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Campus lost and found administrator role marker.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "maxLength": 16
+        }
+      },
+      "required": ["uid", "role"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Campus user account metadata (no passwords or auth secrets stored).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "institution": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "studentId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "fullName", "email", "institution", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Public campus lost and found item reports."
+    },
+    "/reports/{reportId}/private/{secretDoc}": {
+      "schema": { "$ref": "#/entities/PrivateSecret" },
+      "description": "Owner-only private identifying details for ownership verification."
+    },
+    "/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/MatchRecord" },
+      "description": "AI match candidates between lost and found reports."
+    },
+    "/matches/{matchId}/attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/VerificationAttempt" },
+      "description": "Ownership verification attempts submitted by claimants."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "User-scoped notifications for match and recovery updates."
+    },
+    "/agentLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AgentLogItem" },
+      "description": "User-scoped AI multi-agent activity logs."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role documents."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated campus member profile metadata without passwords."
+    }
+  }
+}
